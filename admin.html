@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Filmera Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Outfit:wght@300;400;500;600;700&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="camera-glow"></div>
+      <div class="camera-grain"></div>
+
+      <section class="screen is-active">
+        <div class="setup-layout">
+          <article class="dialog-card setup-card" id="adminLoginCard">
+            <p class="pixel-logo">FILMERA</p>
+            <h2>Admin Dashboard</h2>
+            <p class="support-copy">Log in to manage templates, packages, payments, and session history.</p>
+            <form id="adminLoginForm" class="admin-form">
+              <input class="admin-input" type="password" name="password" placeholder="Admin password" required />
+              <button class="primary-button" type="submit">log in</button>
+            </form>
+            <p class="support-copy" id="adminLoginMessage"></p>
+          </article>
+
+          <article class="dialog-card setup-card" id="adminDashboard" hidden>
+            <div class="admin-header">
+              <div>
+                <p class="pixel-logo">FILMERA</p>
+                <h2>Admin Dashboard</h2>
+              </div>
+              <button class="ghost-button" id="adminLogoutButton" type="button">log out</button>
+            </div>
+
+            <div class="admin-stats" id="adminStats"></div>
+
+            <div class="admin-grid">
+              <section class="admin-panel">
+                <p class="label">Templates</p>
+                <form id="templateForm" class="admin-form admin-form-stack" enctype="multipart/form-data">
+                  <input class="admin-input" name="name" placeholder="Template name" required />
+                  <input class="admin-input" name="description" placeholder="Description" />
+                  <input class="admin-input" name="eventTitle" placeholder="Event title" />
+                  <input class="admin-input" name="logoText" placeholder="Logo text" />
+                  <label class="admin-upload">Preview image<input type="file" name="previewImage" accept="image/*" /></label>
+                  <label class="admin-upload">Overlay PNG<input type="file" name="overlayImage" accept="image/png,image/*" /></label>
+                  <button class="primary-button" type="submit">add template</button>
+                </form>
+                <div class="admin-list" id="templateList"></div>
+              </section>
+
+              <section class="admin-panel">
+                <p class="label">Packages</p>
+                <form id="packageForm" class="admin-form admin-form-stack">
+                  <input class="admin-input" name="name" placeholder="Package name" required />
+                  <input class="admin-input" name="quantity" type="number" min="1" placeholder="Quantity" required />
+                  <input class="admin-input" name="price" type="number" min="0" step="0.01" placeholder="Price" required />
+                  <input class="admin-input" name="description" placeholder="Description" />
+                  <button class="primary-button" type="submit">add package</button>
+                </form>
+                <div class="admin-list" id="packageList"></div>
+              </section>
+            </div>
+
+            <div class="admin-grid">
+              <section class="admin-panel">
+                <p class="label">Settings</p>
+                <form id="settingsForm" class="admin-form admin-form-stack">
+                  <select class="admin-input" name="paymentProvider">
+                    <option value="mock">Mock</option>
+                    <option value="duitnow">DuitNow QR</option>
+                    <option value="toyyibpay">ToyyibPay</option>
+                    <option value="billplz">Billplz</option>
+                  </select>
+                  <input class="admin-input" name="idleTimeoutSeconds" type="number" min="10" placeholder="Idle timeout seconds" />
+                  <input class="admin-input" name="downloadRetentionHours" type="number" min="1" placeholder="Download retention hours" />
+                  <input class="admin-input" name="hotFolderPath" placeholder="DNP hot folder path on kiosk machine" />
+                  <label class="admin-upload">Auto print after export<input type="checkbox" name="autoPrintEnabled" /></label>
+                  <button class="primary-button" type="submit">save settings</button>
+                </form>
+              </section>
+
+              <section class="admin-panel">
+                <p class="label">Recent sessions</p>
+                <div class="admin-list history-list" id="sessionHistoryList"></div>
+              </section>
+            </div>
+
+            <section class="admin-panel">
+              <p class="label">Recent payments</p>
+              <div class="admin-list history-list" id="paymentHistoryList"></div>
+            </section>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./admin.js"></script>
+  </body>
+</html>

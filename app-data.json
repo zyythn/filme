@@ -1,0 +1,129 @@
+{
+  "templates": [
+    {
+      "id": "template-classic",
+      "name": "Classic Strip",
+      "description": "Soft booth frame with event title and date.",
+      "previewImage": "",
+      "overlayImage": "",
+      "eventTitle": "Filmera Event",
+      "logoText": "FILMERA",
+      "showDate": true,
+      "createdAt": "2026-05-06T00:00:00.000Z",
+      "updatedAt": "2026-05-06T00:00:00.000Z"
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-1",
+      "name": "Solo Strip",
+      "quantity": 1,
+      "price": 10,
+      "description": "1 piece print"
+    },
+    {
+      "id": "pkg-2",
+      "name": "Twin Strip",
+      "quantity": 2,
+      "price": 15,
+      "description": "2 piece print"
+    },
+    {
+      "id": "pkg-4",
+      "name": "Party Strip",
+      "quantity": 4,
+      "price": 24,
+      "description": "4 piece print"
+    },
+    {
+      "id": "pkg-8",
+      "name": "Full Strip",
+      "quantity": 8,
+      "price": 32,
+      "description": "8 piece print"
+    }
+  ],
+  "settings": {
+    "paymentProvider": "mock",
+    "idleTimeoutSeconds": 90,
+    "downloadRetentionHours": 24,
+    "kioskMode": true,
+    "autoPrintEnabled": false,
+    "hotFolderPath": "",
+    "paymentConfig": {
+      "duitnowLabel": "DuitNow QR"
+    }
+  },
+  "sessions": [
+    {
+      "id": "session_a095fd7c-87ec-4ea1-8fe4-f0d6b73de35d",
+      "templateId": "template-classic",
+      "templateName": "Classic Strip",
+      "packageId": "pkg-2",
+      "packageName": "Twin Strip",
+      "packagePrice": 15,
+      "packageQuantity": 2,
+      "status": "photos_captured",
+      "paymentStatus": "paid",
+      "photoCount": 4,
+      "capturedPhotos": [
+        "/uploads/captures/capture_3c51c7c6-a131-4177-9fb2-dfaeba0a140e.jpg",
+        "/uploads/captures/capture_6bba1fe8-4cd2-4447-a2f4-1ba392509e45.jpg",
+        "/uploads/captures/capture_4c034550-2a01-4017-8b7b-7a7b5f28f996.jpg",
+        "/uploads/captures/capture_47d1d13f-009e-4de4-a33b-65fd0ef89070.jpg"
+      ],
+      "finalStripUrl": "",
+      "downloadCode": "download_a62c151e-a0cd-4085-bba4-60307dca8620",
+      "createdAt": "2026-05-06T10:10:23.526Z",
+      "updatedAt": "2026-05-06T10:11:03.484Z"
+    },
+    {
+      "id": "session_c6ea1851-9d5a-46da-93d1-ce70477df7f0",
+      "templateId": "template-classic",
+      "templateName": "Classic Strip",
+      "packageId": "pkg-1",
+      "packageName": "Solo Strip",
+      "packagePrice": 10,
+      "packageQuantity": 1,
+      "status": "completed",
+      "paymentStatus": "paid",
+      "photoCount": 4,
+      "capturedPhotos": [
+        "/uploads/captures/capture_f5fda59e-4ef4-4a17-a134-47c1a16c7078.jpg",
+        "/uploads/captures/capture_15a6a802-9f48-465e-9b6a-69ce2c97cb7d.jpg",
+        "/uploads/captures/capture_75485aeb-f06e-46ab-9903-5019341aded0.jpg",
+        "/uploads/captures/capture_e1fb2fda-80a4-4d7f-a65d-2b9f7530302d.jpg"
+      ],
+      "finalStripUrl": "/uploads/captures/strip_e0cfc9e9-17ee-42e4-81dc-caec292aae9a.png",
+      "downloadCode": "download_075d1ace-22f7-4fb1-b487-6fb51ebb6551",
+      "createdAt": "2026-05-06T10:03:54.339Z",
+      "updatedAt": "2026-05-06T10:04:18.858Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay_b7061145-1cc3-48fd-a792-f72bad6eb74c",
+      "sessionId": "session_a095fd7c-87ec-4ea1-8fe4-f0d6b73de35d",
+      "provider": "mock",
+      "providerRef": "mock_6aadedc3-c090-4603-9aa0-e2636dba2d9b",
+      "qrImage": "data:image/svg+xml;charset=utf-8,%0A%20%20%20%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22300%22%20height%3D%22300%22%20rx%3D%2232%22%20fill%3D%22%23fffaf1%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22244%22%20height%3D%22244%22%20rx%3D%2222%22%20fill%3D%22%2317100f%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2244%22%20width%3D%2270%22%20height%3D%2270%22%20rx%3D%2212%22%20fill%3D%22%23fffaf1%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22186%22%20y%3D%2244%22%20width%3D%2270%22%20height%3D%2270%22%20rx%3D%2212%22%20fill%3D%22%23fffaf1%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%22186%22%20width%3D%2270%22%20height%3D%2270%22%20rx%3D%2212%22%20fill%3D%22%23fffaf1%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2258%22%20y%3D%2258%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%2317100f%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22200%22%20y%3D%2258%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%2317100f%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2258%22%20y%3D%22200%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%2317100f%22%2F%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22%23fffaf1%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%22126%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22152%22%20y%3D%22126%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22174%22%20y%3D%22126%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%22148%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22152%22%20y%3D%22148%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22196%22%20y%3D%22148%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22108%22%20y%3D%22170%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%22170%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22174%22%20y%3D%22170%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22196%22%20y%3D%22170%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22108%22%20y%3D%22192%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22152%22%20y%3D%22192%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22174%22%20y%3D%22192%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22196%22%20y%3D%22192%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22150%22%20y%3D%22286%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22Arial%2C%20sans-serif%22%20fill%3D%22%2317100f%22%3EFILMERA%20MOCK%20session_a095fd7c-87ec-4ea1-8fe4-f%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20",
+      "checkoutUrl": "",
+      "status": "paid",
+      "amount": 15,
+      "createdAt": "2026-05-06T10:10:23.526Z",
+      "updatedAt": "2026-05-06T10:10:29.530Z"
+    },
+    {
+      "id": "pay_003a57eb-2017-41ba-8c94-7dc0089595fa",
+      "sessionId": "session_c6ea1851-9d5a-46da-93d1-ce70477df7f0",
+      "provider": "mock",
+      "providerRef": "mock_f7c0c8d3-592d-482d-88e8-79b6f0143336",
+      "qrImage": "data:image/svg+xml;charset=utf-8,%0A%20%20%20%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22300%22%20height%3D%22300%22%20rx%3D%2232%22%20fill%3D%22%23fffaf1%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22244%22%20height%3D%22244%22%20rx%3D%2222%22%20fill%3D%22%2317100f%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%2244%22%20width%3D%2270%22%20height%3D%2270%22%20rx%3D%2212%22%20fill%3D%22%23fffaf1%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22186%22%20y%3D%2244%22%20width%3D%2270%22%20height%3D%2270%22%20rx%3D%2212%22%20fill%3D%22%23fffaf1%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%22186%22%20width%3D%2270%22%20height%3D%2270%22%20rx%3D%2212%22%20fill%3D%22%23fffaf1%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2258%22%20y%3D%2258%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%2317100f%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22200%22%20y%3D%2258%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%2317100f%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2258%22%20y%3D%22200%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%2317100f%22%2F%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22%23fffaf1%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%22126%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22152%22%20y%3D%22126%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22174%22%20y%3D%22126%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%22148%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22152%22%20y%3D%22148%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22196%22%20y%3D%22148%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22108%22%20y%3D%22170%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%22170%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22174%22%20y%3D%22170%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22196%22%20y%3D%22170%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22108%22%20y%3D%22192%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22152%22%20y%3D%22192%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22174%22%20y%3D%22192%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22196%22%20y%3D%22192%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%224%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22150%22%20y%3D%22286%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22Arial%2C%20sans-serif%22%20fill%3D%22%2317100f%22%3EFILMERA%20MOCK%20session_c6ea1851-9d5a-46da-93d1-c%3C%2Ftext%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20",
+      "checkoutUrl": "",
+      "status": "paid",
+      "amount": 10,
+      "createdAt": "2026-05-06T10:03:54.339Z",
+      "updatedAt": "2026-05-06T10:04:00.342Z"
+    }
+  ]
+}

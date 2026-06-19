@@ -1,0 +1,16 @@
+{
+  "name": "filmera-photobooth",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Deployable Filmera photobooth with admin, templates, payments, and session storage.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.8",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.2"
+  }
+}

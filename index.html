@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Filmera Booth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Outfit:wght@300;400;500;600;700&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" id="app">
+      <video id="camera" class="camera-feed" autoplay playsinline muted></video>
+      <div class="camera-glow"></div>
+      <div class="camera-grain"></div>
+
+      <section class="screen screen-home is-active" data-screen="home">
+        <div class="hero-copy">
+          <p class="pixel-logo">FILMERA</p>
+          <h1>Memories don’t always stay, but this one, you get to keep.</h1>
+          <p class="hero-handle">@coretanworld</p>
+        </div>
+
+        <div class="home-actions">
+          <button class="primary-button" id="homeStartButton" type="button">tap to start</button>
+        </div>
+      </section>
+
+      <section class="screen screen-setup" data-screen="setup">
+        <div class="selection-shell">
+          <div class="package-row" id="packageOptions"></div>
+          <div class="template-stage">
+            <div class="template-tray-grid" id="templateTray"></div>
+          </div>
+          <div class="selection-footer">
+            <div class="selection-current">
+              <strong id="selectionLabel">Classic Strip · Twin Strip</strong>
+            </div>
+            <button class="primary-button" id="paymentStartButton" type="button">continue</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-payment" data-screen="payment">
+        <div class="payment-shell">
+          <p class="payment-kicker">total amount</p>
+
+          <div class="payment-ticket">
+            <strong id="amountLabel">RM 15</strong>
+          </div>
+
+          <div class="qr-shell">
+            <img id="qrImage" alt="Payment QR" />
+          </div>
+
+          <a
+            class="primary-button payment-link-button"
+            id="paymentLinkButton"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+            hidden
+          >
+            open payment link
+          </a>
+
+          <p class="payment-summary" id="paymentSummary">Classic Strip · Twin Strip</p>
+
+          <div class="waiting-state" id="waitingState">
+            <div class="spinner-scribble">
+              <span></span>
+            </div>
+            <p>I’m waiting...</p>
+            <span id="paymentStatusLabel">Listening for payment confirmation.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-capture" data-screen="capture">
+        <div class="capture-layout">
+          <div class="capture-panel">
+            <p class="label">Session in progress</p>
+            <h2>Hold still for the countdown.</h2>
+            <p class="support-copy" id="captureStatus">We’ll capture each shot automatically for your strip.</p>
+
+            <div class="countdown-badge" id="countdownBadge" hidden>3</div>
+
+            <div class="progress-strip" id="captureProgress"></div>
+
+            <div class="session-footer">
+              <span id="sessionMeta">0 / 4 captured</span>
+              <button class="ghost-button" id="cancelSessionButton" type="button">cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-preview" data-screen="preview">
+        <div class="dialog-card preview-card">
+          <div class="preview-copy">
+            <p class="label">Photo preview</p>
+            <h2>Check your shots.</h2>
+            <p class="support-copy">Retake if needed, or confirm to export your final strip.</p>
+          </div>
+
+          <div class="shot-preview-grid" id="shotPreviewGrid"></div>
+
+          <div class="print-actions">
+            <button class="ghost-button" id="retakeButton" type="button">retake</button>
+            <button class="primary-button" id="confirmPreviewButton" type="button">confirm strip</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-success" data-screen="success">
+        <div class="dialog-card center-card success-card">
+          <div class="confetti-layer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="success-mark">✓</div>
+          <p class="label">Payment detected</p>
+          <h2>Payment Successful</h2>
+          <p class="support-copy">Your strip is heading to print right now.</p>
+        </div>
+      </section>
+
+      <section class="screen screen-printing" data-screen="printing">
+        <div class="dialog-card print-card">
+          <div>
+            <p class="label">Printing...</p>
+            <h2>Your prints are ready outside.</h2>
+            <p class="support-copy">Your next unforgettable moment, sealed and stamped right here.</p>
+          </div>
+
+          <div class="print-grid">
+            <div class="photo-strip-card">
+              <canvas id="stripCanvas" width="420" height="1320"></canvas>
+            </div>
+
+            <div class="download-card">
+              <div class="print-note-stack">
+                <p class="print-note-tag">your prints are ready outside</p>
+                <p class="print-note-copy">
+                  our next little memory page,
+                  waiting to pop up and love you soft.
+                </p>
+              </div>
+              <div class="qr-shell small-shell">
+                <img id="downloadQrImage" alt="Download QR" />
+              </div>
+              <p class="support-copy" id="downloadLinkLabel">Download link will appear after export.</p>
+            </div>
+          </div>
+
+          <div class="print-actions">
+            <button class="ghost-button" id="restartButton" type="button">new session</button>
+            <button class="primary-button" id="downloadButton" type="button">download copy</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="camera-message" id="cameraMessage" hidden>
+        Camera access is needed for the live preview. Allow camera permission, then press retry camera.
+      </div>
+
+      <button class="ghost-button floating-retry" id="switchCameraButton" type="button">retry camera</button>
+      <select class="ghost-button floating-camera-select" id="cameraDeviceSelect" aria-label="Camera source">
+        <option value="">camera source</option>
+      </select>
+      <canvas id="captureCanvas" hidden></canvas>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
