@@ -199,40 +199,49 @@ async function createSessionAndShowPayment() {
 
   paymentStartButton.disabled = true;
   paymentStatusLabel.textContent = "Creating secure payment session.";
+  try {
+    const response = await fetch("/api/public/sessions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        templateId: template.id,
+        packageId: pkg.id
+      })
+    });
 
-  const response = await fetch("/api/public/sessions", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      templateId: template.id,
-      packageId: pkg.id
-    })
-  });
+    paymentStartButton.disabled = false;
 
-  paymentStartButton.disabled = false;
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      paymentStatusLabel.textContent =
+        errorData.error || "We couldn’t create the payment session. Please try again.";
+      showScreen("payment");
+      return;
+    }
 
-  if (!response.ok) {
-    paymentStatusLabel.textContent = "We couldn’t create the payment session. Please try again.";
-    return;
+    const data = await response.json();
+    state.currentSession = data.session;
+    state.currentPayment = data.payment;
+    qrImage.src = data.payment.qrImage;
+    if (data.payment.checkoutUrl) {
+      paymentLinkButton.href = data.payment.checkoutUrl;
+      paymentLinkButton.hidden = false;
+    } else {
+      paymentLinkButton.href = "#";
+      paymentLinkButton.hidden = true;
+    }
+    amountLabel.textContent = `RM ${data.payment.amount}`;
+    paymentSummary.textContent = `${getSelectedTheme()?.label || "COLOUR"} · ${pkg.name}`;
+    paymentStatusLabel.textContent = "Listening for payment confirmation.";
+
+    showScreen("payment");
+    startPaymentPolling();
+  } catch (error) {
+    paymentStartButton.disabled = false;
+    paymentStatusLabel.textContent = "Connection problem while creating the payment session.";
+    showScreen("payment");
+    console.error("Payment session request failed:", error);
   }
-
-  const data = await response.json();
-  state.currentSession = data.session;
-  state.currentPayment = data.payment;
-  qrImage.src = data.payment.qrImage;
-  if (data.payment.checkoutUrl) {
-    paymentLinkButton.href = data.payment.checkoutUrl;
-    paymentLinkButton.hidden = false;
-  } else {
-    paymentLinkButton.href = "#";
-    paymentLinkButton.hidden = true;
-  }
-  amountLabel.textContent = `RM ${data.payment.amount}`;
-  paymentSummary.textContent = `${getSelectedTheme()?.label || "COLOUR"} · ${pkg.name}`;
-  paymentStatusLabel.textContent = "Listening for payment confirmation.";
-
-  showScreen("payment");
-  startPaymentPolling();
 }
 
 function startPaymentPolling() {

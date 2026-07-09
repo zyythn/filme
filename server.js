@@ -66,7 +66,16 @@ app.post("/api/public/sessions", async (req, res) => {
     updatedAt: nowIso()
   };
 
-  const payment = await createPaymentForSession(session, state.settings);
+  let payment;
+  try {
+    payment = await createPaymentForSession(session, state.settings);
+  } catch (error) {
+    console.error("Payment session creation failed:", error);
+    return res.status(502).json({
+      error: "We couldn't create the payment session right now. Please check the payment setup and try again."
+    });
+  }
+
   state.sessions.unshift(session);
   state.payments.unshift(payment);
   await store.saveState(state);
